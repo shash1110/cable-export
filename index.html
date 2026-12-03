@@ -325,8 +325,7 @@ footer{padding:28px 0 50px;color:var(--mute);font-size:13px}
 
 <footer class="wrap">
   <div class="cable" style="margin-bottom:12px"></div>
-  <b>Sources.</b> ITC Trade Map (world exporters of 854449, 2016–2025, values; India's exports by product). UN Comtrade public API (importers 2016–2025, quantities, partner and mirror flows, totals for RCA). World Bank WITS / UNCTAD TRAINS (MFN tariffs, latest 2023). India–UAE CEPA (2022), India–UK CETA (in force 15 Jul 2026), India–Australia ECTA, EU–India FTA (concluded 27 Jan 2026), USTR Section 301 notices (Jul 2026), US copper Section 232 proclamation (2025). MoIAT ECAS, EESS (eess.gov.au), UKMTO and Lloyd's List on Hormuz (Nov 2026). LME copper and USD/INR (Nov 2026). Cost and capacity figures are labelled assumptions. MacMap was not queried; verify every rate in MacMap before quoting a buyer.<br><br>
-  Built by Shaswatha Thilaka D for Trade Analytics. Structure inspired by the Session 8 Alphonso demo; product, data and reasoning are original.
+  <b>Sources.</b> ITC Trade Map (world exporters of 854449, 2016–2025, values; India's exports by product). UN Comtrade public API (importers 2016–2025, quantities, partner and mirror flows, totals for RCA). World Bank WITS / UNCTAD TRAINS (MFN tariffs, latest 2023). India–UAE CEPA (2022), India–UK CETA (in force 15 Jul 2026), India–Australia ECTA, EU–India FTA (concluded 27 Jan 2026), USTR Section 301 notices (Jul 2026), US copper Section 232 proclamation (2025). MoIAT ECAS, EESS (eess.gov.au), UKMTO and Lloyd's List on Hormuz (Nov 2026). LME copper and USD/INR (Nov 2026). Cost and capacity figures are labelled assumptions. MacMap was not queried; verify every rate in MacMap before quoting a buyer.
 </footer>
 
 <script>
@@ -497,7 +496,7 @@ function calc(){
  $('s-market').textContent=mk.name;$('s-edge').textContent=rca.toFixed(2)+' · '+(6.25/8.77).toFixed(2)+'×';
  $('s-vol').textContent=fmt(tonnes)+' t';$('s-rev').textContent=usd(rev);
  const sp=$('s-profit');sp.textContent=inrCr(profit);sp.className='v '+(profit<0?'neg':'pos');
- $('s-be').textContent=margin>0?fmt(beKg/1000)+' t ('+(beKg/kg*100).toFixed(0)+'%)':'never';
+ $('s-be').textContent=margin>0?fmt(beKg/1000)+' t':'never';$('s-be').title=margin>0?(beKg/kg*100).toFixed(0)+'% of plan':'';
  const sw=$('s-worst');sw.textContent=inrCr(worst);sw.className='v '+(worst<0?'neg':'pos');$('s-ready').textContent=rdy+'%';
 }
 calc();
