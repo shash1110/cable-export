@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Wire · India's insulated-cable export plan (HS 854449)</title>
+<meta name="description" content="Interactive export business model for Indian insulated electric conductors (HS 854449): edge, market choice, volume, money and risk, and market access.">
+<style>
+:root{
+  --ink:#0f1720; --panel:#16212c; --panel2:#1c2a37; --line:#2b3b4a;
+  --text:#e8eef3; --mute:#9fb0bf; --copper:#d98b4a; --copper2:#f0b07a;
+  --live:#8a5a2b; --neutral:#2f7dd1; --earth:#3fae5a; --earthY:#e3c53a;
+  --bad:#e5604f; --good:#4fc08d; --warn:#f2b84b;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:15px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--copper2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* cable stripe */
+.cable{height:10px;border-radius:6px;background:linear-gradient(180deg,#f3c79c 0,#d98b4a 35%,#8a5a2b 100%);box-shadow:inset 0 -2px 3px rgba(0,0,0,.35)}
+.cores{display:flex;gap:6px;margin:8px 0 0}
+.cores span{flex:1;height:6px;border-radius:4px}
+.cores .b{background:#7a4b26}.cores .u{background:var(--neutral)}.cores .e{background:repeating-linear-gradient(135deg,var(--earth) 0 10px,var(--earthY) 10px 20px)}
+header.hero{padding:28px 0 18px;background:radial-gradient(1200px 300px at 10% -40%,rgba(217,139,74,.25),transparent),linear-gradient(180deg,#121b24,#0f1720)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{flex:none}
+h1{font-size:28px;margin:0;letter-spacing:.2px}
+h1 small{display:block;font-size:14px;color:var(--mute);font-weight:400;margin-top:4px}
+h2{font-size:22px;margin:0 0 6px}
+h3{font-size:16px;margin:18px 0 8px;color:var(--copper2)}
+p.lead{color:var(--mute);margin:4px 0 14px}
+/* summary */
+.summary{position:sticky;top:0;z-index:20;background:rgba(15,23,32,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.summary .grid{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;padding:10px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.kpi .l{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi.hl{border-color:var(--copper)}
+.kpi .v.neg{color:var(--bad)}.kpi .v.pos{color:var(--good)}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 10px}
+nav.tabs a{color:var(--text);text-decoration:none;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+nav.tabs a:hover{border-color:var(--copper)}
+nav.tabs a b{color:var(--copper2)}
+section.step{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.stepno{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--copper);color:#1b120a;font-weight:800;margin-right:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.big{font-size:28px;font-weight:800;color:var(--copper2)}
+.mute{color:var(--mute)}
+.small{font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.3px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.win td{background:rgba(217,139,74,.12)}
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:700}
+.p1{background:#5a2320;color:#ffb3a8}.p2{background:#5a3d1d;color:#ffd39a}.p3{background:#3c4655;color:#d8e2ec}.p4{background:#1f4b3a;color:#a9efc9}.p5{background:#17603f;color:#d4ffe9}
+label.inp{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.row{display:flex;align-items:center;gap:10px}
+input[type=range]{flex:1;accent-color:var(--copper)}
+input[type=number]{width:110px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:14px}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:14px}
+.out{font-weight:700;color:var(--copper2);min-width:70px;text-align:right}
+.eq{font-family:ui-monospace,Consolas,monospace;background:var(--panel2);padding:10px 12px;border-radius:8px;border:1px solid var(--line);font-size:13.5px}
+.badge{display:inline-block;padding:3px 10px;border-radius:14px;font-weight:700;font-size:13px}
+.b-good{background:#17603f;color:#d4ffe9}.b-warn{background:#6a4a12;color:#ffe2a6}.b-bad{background:#6a231c;color:#ffc2b8}
+.hier{display:flex;gap:10px;flex-wrap:wrap}
+.hier .lv{flex:1;min-width:170px;background:var(--panel2);border:1px solid var(--line);border-left:5px solid var(--copper);border-radius:10px;padding:10px}
+.hier .lv b{font-size:20px;color:var(--copper2);display:block}
+.chk label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.chk input{margin-top:4px;accent-color:var(--copper)}
+.bar{height:10px;background:var(--panel2);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--copper),var(--copper2))}
+svg text{fill:var(--mute);font-size:11px}
+.note{font-size:12.5px;color:var(--mute);border-left:3px solid var(--copper);padding:4px 10px;margin:10px 0}
+button{background:var(--copper);color:#1b120a;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--copper2);border:1px solid var(--copper)}
+footer{padding:28px 0 50px;color:var(--mute);font-size:13px}
+@media (max-width:980px){.summary .grid{grid-template-columns:repeat(3,1fr)}.cols,.cols3,.cols4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true">
+        <circle cx="27" cy="27" r="25" fill="#1c2a37" stroke="#d98b4a" stroke-width="3"/>
+        <circle cx="19" cy="22" r="7" fill="#7a4b26"/><circle cx="35" cy="22" r="7" fill="#2f7dd1"/>
+        <circle cx="27" cy="36" r="7" fill="#3fae5a"/><path d="M22 36h10" stroke="#e3c53a" stroke-width="3"/>
+        <circle cx="19" cy="22" r="3" fill="#f0b07a"/><circle cx="35" cy="22" r="3" fill="#f0b07a"/><circle cx="27" cy="36" r="3" fill="#f0b07a"/>
+      </svg>
+      <div>
+        <h1>Live Wire: India's insulated-cable export plan
+          <small>HS 854449 · insulated electric conductors ≤ 1,000 V, without connectors · Trade Analytics individual assignment · Shaswatha Thilaka D (DM274069)</small>
+        </h1>
+      </div>
+    </div>
+    <div class="cable" style="margin-top:16px"></div>
+    <div class="cores"><span class="b"></span><span class="u"></span><span class="e"></span></div>
+    <p class="lead" style="margin-top:12px">Change any number (scorecard weights, tonnes a week, weeks of supply, price, cost or fixed costs) and the whole plan recalculates. <button class="ghost" id="reset" type="button">Reset to base case</button></p>
+  </div>
+</header>
+
+<div class="summary" id="summary">
+  <div class="wrap">
+    <div class="grid">
+      <div class="kpi"><div class="l">Product</div><div class="v">HS 854449</div></div>
+      <div class="kpi hl"><div class="l">Ship to</div><div class="v" id="s-market">–</div></div>
+      <div class="kpi"><div class="l">RCA · price</div><div class="v" id="s-edge">–</div></div>
+      <div class="kpi"><div class="l">Tonnes / yr</div><div class="v" id="s-vol">–</div></div>
+      <div class="kpi"><div class="l">Revenue</div><div class="v" id="s-rev">–</div></div>
+      <div class="kpi"><div class="l">Profit (base)</div><div class="v" id="s-profit">–</div></div>
+      <div class="kpi"><div class="l">Break-even</div><div class="v" id="s-be">–</div></div>
+      <div class="kpi"><div class="l">Worst case</div><div class="v" id="s-worst">–</div></div>
+      <div class="kpi"><div class="l">Readiness</div><div class="v" id="s-ready">–</div></div>
+    </div>
+    <nav class="tabs">
+      <a href="#s1"><b>1</b> Product &amp; code</a><a href="#s2"><b>2</b> Prove the edge</a><a href="#s3"><b>3</b> Pick the market</a>
+      <a href="#s4"><b>4</b> How much</a><a href="#s5"><b>5</b> Money &amp; risk</a><a href="#s6"><b>6</b> Can we get in?</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- STEP 1 -->
+<section class="step" id="s1">
+  <h2><span class="stepno">1</span>Product &amp; code: what exactly are we exporting?</h2>
+  <p class="lead">Low-voltage insulated copper (and some aluminium) wire and cable: building wire, flexible cords, control and power cables up to 1,000 V, sold on drums or coils, <i>without</i> connectors.</p>
+  <div class="hier">
+    <div class="lv"><span class="mute small">Chapter (2-digit)</span><b>85</b>Electrical machinery &amp; equipment</div>
+    <div class="lv"><span class="mute small">Heading (4-digit)</span><b>8544</b>Insulated wire, cable &amp; other conductors</div>
+    <div class="lv"><span class="mute small">Sub-heading (6-digit, same worldwide)</span><b>8544.49</b>Other conductors ≤ 1,000 V, not fitted with connectors</div>
+    <div class="lv"><span class="mute small">National lines (8/10-digit)</span><b>8544.49.xx</b>Each country splits further (e.g. US 8544.49.10/20/30/90; India ITC-HS 8544 49 xx)</div>
+  </div>
+  <div class="cols" style="margin-top:14px">
+    <div class="card"><h3 style="margin-top:0">In scope</h3><ul class="small"><li>PVC / XLPE insulated building wire (450/750 V, 0.6/1 kV)</li><li>Flexible cords &amp; multicore control cable</li><li>Solar / panel wiring ≤ 1,000 V without connectors</li></ul></div>
+    <div class="card"><h3 style="margin-top:0">Not this code (don't mix the data)</h3><ul class="small"><li>Winding wire: 8544.11 / 8544.19</li><li>Fitted with connectors: 8544.42</li><li>Above 1,000 V: 8544.60 · optical fibre: 8544.70</li></ul></div>
+  </div>
+  <p class="note">Rule from Session 8: compare countries at 6 digits; drill to 8 digits only for India's own lines. World data for 854449 mixes copper and aluminium and many cable types, so unit values are averages, not list prices.</p>
+</section>
+
+<!-- STEP 2 -->
+<section class="step" id="s2">
+  <h2><span class="stepno">2</span>Prove the edge: is India good at this?</h2>
+  <div class="cols4">
+    <div class="card"><div class="mute small">India exports 2025</div><div class="big">$841 m</div><div class="small mute">10× since 2016 ($83 m)</div></div>
+    <div class="card"><div class="mute small">Share of world exports</div><div class="big">1.9%</div><div class="small mute">World $44.6 bn</div></div>
+    <div class="card"><div class="mute small">World rank (2025)</div><div class="big">#13</div><div class="small mute">just ahead of Morocco</div></div>
+    <div class="card"><div class="mute small">Growth 2020–25</div><div class="big">+22.6%/yr</div><div class="small mute">world +10.9%/yr</div></div>
+  </div>
+  <div class="cols" style="margin-top:16px">
+    <div class="card">
+      <h3 style="margin-top:0">India's exports of HS 854449, US$ m (2016–2025)</h3>
+      <svg id="chartIndia" viewBox="0 0 520 220" width="100%" role="img" aria-label="India exports chart"></svg>
+      <p class="small mute">Source: ITC Trade Map (exporters list, 2016–2025), viewed 3 Dec 2026.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Revealed comparative advantage (RCA)</h3>
+      <label class="inp">India's share of world exports of 854449 (%)</label>
+      <div class="row"><input type="range" id="rcaA" min="0.5" max="4" step="0.01"><input type="number" id="rcaAn" step="0.01"></div>
+      <label class="inp">India's share of world exports of all goods (%)</label>
+      <div class="row"><input type="range" id="rcaB" min="0.5" max="4" step="0.01"><input type="number" id="rcaBn" step="0.01"></div>
+      <div class="eq" style="margin-top:10px">RCA = <span id="rcaAo"></span> ÷ <span id="rcaBo"></span> = <b id="rcaOut"></b> <span id="rcaBadge" class="badge"></span></div>
+      <p class="small mute">2024: RCA 0.78 → 2025: 0.97. India is at the threshold and rising fast (UN Comtrade, 2025 reporters). For comparison, Türkiye's RCA is 5.5, Mexico 1.8, China 1.2 and Germany 1.0.</p>
+    </div>
+  </div>
+  <div class="cols" style="margin-top:16px">
+    <div class="card">
+      <h3 style="margin-top:0">Price check: unit value, US$/kg (2025)</h3>
+      <svg id="chartUV" viewBox="0 0 520 200" width="100%" role="img" aria-label="Unit value chart"></svg>
+      <p class="small mute">India sells at about <b id="uvRatio"></b> of the world import average. It is a <b>value supplier</b>, closer to China and Türkiye than to the US or Germany. India's own reported weights are estimated, so India's $/kg comes from what importers record (mirror data). Source: UN Comtrade.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Who are our rivals? Export similarity index (ESI)</h3>
+      <table><thead><tr><th>Exporter</th><th class="n">ESI vs India</th><th class="n">RCA</th><th class="n">$/kg</th></tr></thead>
+      <tbody id="esiBody"></tbody></table>
+      <p class="small mute">ESI (Finger–Kreinin) = Σ min(India's share, rival's share) across destination markets, 2024, × 100. 100 means the same markets in the same proportions. <b>Top 3 rivals: China, Türkiye, Mexico.</b> China and Türkiye are cheap and sell where we sell; Mexico dominates the US through USMCA.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 3 -->
+<section class="step" id="s3">
+  <h2><span class="stepno">3</span>Pick the market: which market first, and why?</h2>
+  <p class="lead">I screened 30 large importers and shortlisted five on size and India's foothold. Every score follows a rule written before scoring. Move the weights to see if the winner holds.</p>
+  <div class="card" style="overflow-x:auto">
+    <h3 style="margin-top:0">The evidence (2025)</h3>
+    <table><thead><tr><th>Market</th><th class="n">Imports $ m</th><th class="n">Growth 2020–25 %/yr</th><th class="n">Price $/kg</th><th class="n">India's share %</th><th>Access (duty + rules)</th><th>Route</th></tr></thead><tbody id="evBody"></tbody></table>
+    <p class="small mute">UN Comtrade import data. UAE uses partner (mirror) data because the UAE does not report recent imports. UK and Australia $/kg use mirror weights. Tariffs: WITS (MFN) and FTA texts.</p>
+  </div>
+  <div class="cols" style="margin-top:16px">
+    <div class="card">
+      <h3 style="margin-top:0">Scoring rules (1 → 5)</h3>
+      <table class="small"><thead><tr><th>Criterion</th><th>Score 1</th><th>Score 5</th></tr></thead><tbody>
+        <tr><td>Size: imports $ m</td><td>&lt; 500</td><td>&gt; 3,500 (2 = 500–1,000, 3 = 1,000–2,000, 4 = 2,000–3,500)</td></tr>
+        <tr><td>Growth: 2020–25 %/yr</td><td>&lt; 8%</td><td>≥ 16% (2 = 8–11, 3 = 11–14, 4 = 14–16)</td></tr>
+        <tr><td>Price: $/kg paid</td><td>&lt; 7.0</td><td>≥ 8.5 (2 = 7–7.5, 3 = 7.5–8, 4 = 8–8.5)</td></tr>
+        <tr><td>India's share: foothold</td><td>&lt; 0.5%</td><td>≥ 10% (2 = 0.5–2, 3 = 2–4, 4 = 4–10)</td></tr>
+        <tr><td>Access: duty + NTMs</td><td>Extra duties ≥ 10% / metal tariffs</td><td>0% FTA duty, standard certificate</td></tr>
+        <tr><td>Route risk</td><td>Chokepoint closed</td><td>Short, safe sea lane</td></tr>
+      </tbody></table>
+      <p class="small mute">Same data + same rule = same score.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Weights (rescaled to 100%)</h3>
+      <div id="weights"></div>
+      <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+        <button type="button" class="ghost" data-preset="base">Balanced</button>
+        <button type="button" class="ghost" data-preset="risk">Risk-averse</button>
+        <button type="button" class="ghost" data-preset="size">Size-seeker</button>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px;overflow-x:auto">
+    <h3 style="margin-top:0">Weighted scorecard</h3>
+    <table><thead><tr><th>Criterion</th><th class="n">Weight</th><th class="n">USA</th><th class="n">Germany</th><th class="n">UK</th><th class="n">UAE</th><th class="n">Australia</th></tr></thead><tbody id="scBody"></tbody></table>
+  </div>
+  <div class="card" style="margin-top:16px;overflow-x:auto">
+    <h3 style="margin-top:0">Robustness check: same scores, three exporter personalities</h3>
+    <table><thead><tr><th>Weights on…</th><th class="n">Balanced</th><th class="n">Risk-averse</th><th class="n">Size-seeker</th></tr></thead><tbody id="robBody"></tbody></table>
+    <p class="small" id="robText"></p>
+  </div>
+</section>
+
+<!-- STEP 4 -->
+<section class="step" id="s4">
+  <h2><span class="stepno">4</span>How much: what volume and money in year 1?</h2>
+  <div class="cols">
+    <div class="card">
+      <h3 style="margin-top:0">Step 1 · Bottom-up: what can we ship?</h3>
+      <label class="inp">Tonnes a week (export capacity set aside)</label>
+      <div class="row"><input type="range" id="tpw" min="1" max="40" step="0.5"><input type="number" id="tpwn" step="0.5"></div>
+      <label class="inp">Weeks of supply in year 1</label>
+      <div class="row"><input type="range" id="weeks" min="10" max="52" step="1"><input type="number" id="weeksn" step="1"></div>
+      <label class="inp">Export price FOB (US$ per kg)</label>
+      <div class="row"><input type="range" id="price" min="5" max="12" step="0.05"><input type="number" id="pricen" step="0.05"></div>
+      <div class="eq" style="margin-top:12px"><span id="buEq"></span></div>
+      <p class="small mute">Assumption: a mid-size Indian cable maker (≈ 15,000 t/yr plant) sets aside ~2.5% of output for a new export channel. Base price $7.50/kg sits below the target market's average import price, consistent with India's value position.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Step 2 · Top-down: is that realistic?</h3>
+      <div class="eq" id="tdEq"></div>
+      <label class="inp">Realistic share of the market for a newcomer (%)</label>
+      <div class="row"><input type="range" id="share" min="0.05" max="2" step="0.05"><input type="number" id="sharen" step="0.05"></div>
+      <div style="margin-top:12px" id="checkOut"></div>
+      <p class="small mute">Check bands: our sales under 0.1% of market imports → aim higher · 0.1–1% → ambitious but believable · over 1% → cut the plan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 5 -->
+<section class="step" id="s5">
+  <h2><span class="stepno">5</span>Money &amp; risk: do we make money, and what breaks it?</h2>
+  <div class="cols">
+    <div class="card">
+      <h3 style="margin-top:0">Unit economics (₹ per kg)</h3>
+      <label class="inp">Cost per kg delivered FOB (₹)</label>
+      <div class="row"><input type="range" id="cost" min="450" max="900" step="1"><input type="number" id="costn" step="1"></div>
+      <label class="inp">Fixed costs a year (₹ lakh): export team, certificates, fairs, ECGC</label>
+      <div class="row"><input type="range" id="fixed" min="20" max="400" step="5"><input type="number" id="fixedn" step="5"></div>
+      <label class="inp">₹ per US$</label>
+      <div class="row"><input type="range" id="fx" min="80" max="105" step="0.1"><input type="number" id="fxn" step="0.1"></div>
+      <div class="eq" style="margin-top:12px" id="ueEq"></div>
+      <p class="small mute">Base cost ₹642/kg: copper ≈ ₹506 (≈ 0.44 kg Cu per kg of cable × LME ~$12,400/t), PVC and compounds ₹70, conversion (power, labour, overheads) ₹45, drums and packing ₹12, inland freight and port to FOB ₹10. Illustrative assumptions.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Break-even</h3>
+      <div class="big" id="beBig"></div>
+      <div class="bar" style="margin:8px 0"><i id="beBar"></i></div>
+      <p class="small" id="beText"></p>
+      <h3>Margin waterfall (₹/kg)</h3>
+      <svg id="chartWF" viewBox="0 0 520 190" width="100%" role="img" aria-label="Margin waterfall"></svg>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px;overflow-x:auto">
+    <h3 style="margin-top:0">Stress test: two pessimistic scenarios</h3>
+    <table><thead><tr><th></th><th class="n">Base</th><th class="n">Route / freight shock</th><th class="n">Copper spike</th></tr></thead><tbody id="stBody"></tbody></table>
+    <div class="cols" style="margin-top:10px">
+      <div><label class="inp">Route shock: volume lost (%) and extra cost (₹/kg)</label>
+        <div class="row"><input type="number" id="shVol" step="1"> % &nbsp; <input type="number" id="shCost" step="1"> ₹/kg</div></div>
+      <div><label class="inp">Copper spike: margin squeezed (₹/kg) before contracts re-price</label>
+        <div class="row"><input type="number" id="cuSq" step="1"> ₹/kg &nbsp; <input type="number" id="cuVol" step="1"> % volume lost</div></div>
+    </div>
+    <p class="small mute">Route shock: Hormuz-style disruption (UAE) or Red Sea/Cape diversion (UK, EU, US) means fewer sailings and trucking from Khor Fakkan or Fujairah. Copper spike: LME +10–12% within a quarter while prices are fixed. Fix: LME-linked price clauses and hedging.</p>
+  </div>
+</section>
+
+<!-- STEP 6 -->
+<section class="step" id="s6">
+  <h2><span class="stepno">6</span>Can we get in? Tariffs, rules, route and the plan</h2>
+  <div class="row" style="margin-bottom:12px"><span class="mute">Market:</span> <select id="accSel"></select> <span class="small mute">(defaults to the scorecard winner)</span></div>
+  <div class="cols">
+    <div class="card">
+      <h3 style="margin-top:0">Tariffs: India vs two rivals</h3>
+      <table><thead><tr><th>Exporter</th><th>Applied duty</th><th>Basis</th></tr></thead><tbody id="tarBody"></tbody></table>
+      <p class="small" id="trText"></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Non-tariff measures</h3>
+      <div class="row" style="gap:16px"><div><div class="mute small">Measures identified</div><div class="big" id="ntmN"></div></div><div class="small mute" id="ntmSplit"></div></div>
+      <table class="small"><thead><tr><th>Type</th><th>The 3 that matter most</th></tr></thead><tbody id="ntmBody"></tbody></table>
+      <p class="small mute">Counted from official regulations (MoIAT, EESS, EU OJ, gov.uk, UL/CBP). Check MacMap before quoting a buyer.</p>
+    </div>
+  </div>
+  <div class="cols" style="margin-top:16px">
+    <div class="card">
+      <h3 style="margin-top:0">Logistics route</h3>
+      <div id="route"></div>
+      <h3>Risks &amp; alternative plan</h3>
+      <div id="risks"></div>
+    </div>
+    <div class="card chk">
+      <h3 style="margin-top:0">Ready for the border? <span class="badge b-warn" id="readyBadge"></span></h3>
+      <div id="checklist"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <div class="cable" style="margin-bottom:12px"></div>
+  <b>Sources.</b> ITC Trade Map (world exporters of 854449, 2016–2025, values; India's exports by product). UN Comtrade public API (importers 2016–2025, quantities, partner and mirror flows, totals for RCA). World Bank WITS / UNCTAD TRAINS (MFN tariffs, latest 2023). India–UAE CEPA (2022), India–UK CETA (in force 15 Jul 2026), India–Australia ECTA, EU–India FTA (concluded 27 Jan 2026), USTR Section 301 notices (Jul 2026), US copper Section 232 proclamation (2025). MoIAT ECAS, EESS (eess.gov.au), UKMTO and Lloyd's List on Hormuz (Nov 2026). LME copper and USD/INR (Nov 2026). Cost and capacity figures are labelled assumptions. MacMap was not queried; verify every rate in MacMap before quoting a buyer.<br><br>
+  Built by Shaswatha Thilaka D for Trade Analytics. Structure inspired by the Session 8 Alphonso demo; product, data and reasoning are original.
+</footer>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=(x,d=0)=>Number(x).toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:d});
+const usd=x=>{const a=Math.abs(x);return (x<0?'−':'')+(a>=1e6?'$'+fmt(a/1e6,2)+' m':'$'+fmt(a/1e3,0)+' k')};
+const inrCr=x=>{const s=x<0?'−':'';return s+'₹'+fmt(Math.abs(x)/1e7,2)+' cr'};
+
+/* ---------- data ---------- */
+const years=[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+const india=[83.0,184.8,210.2,297.7,304.0,354.2,529.7,634.4,643.2,841.2];
+const uv=[["USA",16.94],["Germany",12.24],["Mexico",11.09],["Italy",9.19],["World avg (imports)",8.77],["China",7.40],["Türkiye",6.27],["India (mirror)",6.25]];
+const esi=[["China",38.9,1.22,7.40],["Türkiye",28.8,5.46,6.27],["Mexico",23.4,1.76,11.09],["Germany",20.6,0.96,12.24],["Italy",16.8,null,9.19],["USA",15.3,null,16.94]];
+const M={
+ USA:{name:"USA",imp:3926.5,g:16.62,p:8.35,sh:5.43,fromIndia:213.4,acc:1,route:3,
+   accTxt:"MFN 0–5.3% + 10% Sec.301; copper Sec.232 on copper content",routeTxt:"28–40 days, Suez/Cape",
+   tariffs:[["India","MFN 0–5.3% + 10%","Section 301 (forced-labour action, Jul 2026); copper content may attract Section 232 (50%)"],["Mexico","0%","USMCA, if rules of origin met"],["China","MFN + 25% + 12.5%","Section 301 List 3 + forced-labour action"]],
+   remedy:"No anti-dumping/countervailing duty found on 854449 from India. Watch: Section 301 overcapacity probe (up to 25% proposed; 17% with a trade deal).",
+   ntm:{n:5,split:"SPS 0 · TBT 3 · licensing/other 2",rows:[["TBT","UL listing for building wire (UL 83/44) via an NRTL, required by NEC/OSHA"],["TBT","Country-of-origin marking (19 CFR 134); California Prop 65 labels"],["Licensing / other","Section 232 copper-content declaration and forced-labour supply-chain documents"]]},
+   routeLong:"Nhava Sheva / Mundra → New York or Savannah (Suez or Cape) or → Los Angeles via Singapore. 28–40 days by sea, FCL.",
+   risks:["Tariff stacking: 10% + possible copper 232 + overcapacity probe","Mexico (USMCA, 0%) and US mills dominate; India competes on price","Plan B: UAE/UK, where India pays 0%"]},
+ Germany:{name:"Germany",imp:3695.6,g:13.07,p:7.97,sh:0.09,fromIndia:3.3,acc:3,route:3,
+   accTxt:"MFN 0–3.7%; CE, CPR fire class",routeTxt:"25–38 days, Suez/Cape",
+   tariffs:[["India","MFN 0–3.7%","EU CET; India–EU FTA concluded Jan 2026, expected in force 2027 → 0%"],["Türkiye","0%","EU–Türkiye customs union"],["China","MFN 0–3.7%","No EU FTA"]],
+   remedy:"None on 854449. Note: the EU has anti-dumping duties on Indian optical-fibre cable (HS 854470), a different product.",
+   ntm:{n:5,split:"SPS 0 · TBT 4 · procedural 1",rows:[["TBT","CE marking under the Low Voltage Directive 2014/35/EU (harmonised EN 50525)"],["TBT","Construction Products Regulation: EN 50575 fire class for building cable"],["Procedural","EU Declaration of Conformity + technical file; RoHS and REACH evidence"]]},
+   routeLong:"Nhava Sheva / Mundra → Hamburg via Suez (Cape if the Red Sea is disrupted). 25–38 days.",
+   risks:["India's share is tiny (0.1%) and Türkiye has 0% duty","CPR fire testing is slow and costly","Plan B: re-score when the EU FTA enters into force"]},
+ UK:{name:"UK",imp:1858.2,g:11.51,p:7.64,sh:3.08,fromIndia:57.3,acc:5,route:3,
+   accTxt:"0% (India–UK CETA); UKCA",routeTxt:"25–38 days, Suez/Cape",
+   tariffs:[["India","0%","India–UK CETA, in force 15 Jul 2026 (MFN 0–2%)"],["Türkiye","0%","UK–Türkiye FTA"],["China","MFN 0–2%","No FTA"]],
+   remedy:"None found on 854449 from India.",
+   ntm:{n:5,split:"SPS 0 · TBT 4 · procedural 1",rows:[["TBT","UKCA/CE: Electrical Equipment (Safety) Regulations 2016"],["TBT","UK Construction Products Regulation: BS EN 50575 fire class"],["Procedural","CETA proof of origin; buyers expect BASEC approval"]]},
+   routeLong:"Nhava Sheva / Mundra → Felixstowe or London Gateway. 25–38 days by sea.",
+   risks:["Long route exposed to Red Sea/Cape diversions","BASEC approval takes months","Strong fit as Plan B: 0% duty, growing 11.5%/yr"]},
+ UAE:{name:"UAE",imp:915.4,g:16.95,p:8.25,sh:21.64,fromIndia:198.1,acc:5,route:2,
+   accTxt:"0% (India–UAE CEPA); ECAS",routeTxt:"4–10 days; Hormuz disrupted",
+   tariffs:[["India","0%","India–UAE CEPA (May 2022); GCC MFN 0–5%"],["Türkiye","0%","UAE–Türkiye CEPA (Sep 2023)"],["China","5%","GCC common external tariff (MFN)"]],
+   remedy:"None found on 854449 from India. GCC has no measure on Indian cables.",
+   ntm:{n:4,split:"SPS 0 · TBT 3 · licensing 1",rows:[["TBT","MoIAT ECAS Certificate of Conformity for cables (low-voltage regulation), valid 1 year"],["TBT","UAE RoHS (≤ 1,000 V AC) + Arabic/English labels"],["Licensing","Importer trade licence and ECAS registration; CEPA certificate of origin"]]},
+   routeLong:"Mundra → Jebel Ali is normally 3–5 days, but Hormuz traffic is still ~65% below pre-war levels (Nov 2026). Plan: discharge at Khor Fakkan or Fujairah (outside the strait) and truck to Dubai. 4–10 days.",
+   risks:["Hormuz: ship to east-coast ports; price on FOB, not delivered","Concentration: India already 22% share, so compete on service and lead time","Plan B: UK at 0% (CETA) if the Gulf route shuts"]},
+ Australia:{name:"Australia",imp:850.3,g:14.88,p:7.51,sh:4.44,fromIndia:37.8,acc:4,route:4,
+   accTxt:"0% (ECTA); EESS Level-3 certificate",routeTxt:"18–25 days via Singapore",
+   tariffs:[["India","0%","India–Australia ECTA (MFN 0–5%)"],["China","0%","ChAFTA"],["Thailand / Vietnam","0%","TAFTA / AANZFTA"]],
+   remedy:"None found on 854449 from India.",
+   ntm:{n:3,split:"SPS 0 · TBT 2 · licensing 1",rows:[["TBT","EESS: building wire and flexible cords are Level 3, so independent certificate of conformity required"],["TBT","AS/NZS 5000.1/5000.2 type tests in a NATA-accredited lab; RCM marking"],["Licensing","Responsible-supplier registration on the EESS database before sale"]]},
+   routeLong:"Chennai / Nhava Sheva → Sydney or Melbourne via Singapore or Port Klang. 18–25 days.",
+   risks:["Level-3 certification takes time and cost up front","China also pays 0% and is cheaper","Good second market once certified"]}
+};
+const order=["USA","Germany","UK","UAE","Australia"];
+const crit=[["size","Size"],["growth","Growth"],["price","Price"],["share","India's share"],["access","Access"],["route","Route risk"]];
+const presets={base:{size:20,growth:15,price:15,share:15,access:20,route:15},risk:{size:10,growth:10,price:15,share:15,access:25,route:25},size:{size:40,growth:15,price:10,share:10,access:15,route:10}};
+const band=(x,cuts)=>1+cuts.filter(c=>x>=c).length;
+function scores(m){return{size:band(m.imp,[500,1000,2000,3500]),growth:band(m.g,[8,11,14,16]),price:band(m.p,[7,7.5,8,8.5]),share:band(m.sh,[0.5,2,4,10]),access:m.acc,route:m.route}}
+const S={};order.forEach(k=>S[k]=scores(M[k]));
+
+const base={rcaA:1.90,rcaB:1.96,tpw:8,weeks:48,price:7.50,share:0.30,cost:642,fixed:100,fx:92.7,shVol:30,shCost:15,cuSq:30,cuVol:0};
+let st=JSON.parse(JSON.stringify(base));let W=Object.assign({},presets.base);let ready={};
+
+/* ---------- bind sliders ---------- */
+function bind(id){const r=$(id),n=$(id+'n');if(!r){const e=$(id);e.value=st[id];e.addEventListener('input',()=>{st[id]=parseFloat(e.value)||0;calc()});return}
+ r.value=st[id];n.value=st[id];
+ r.addEventListener('input',()=>{st[id]=parseFloat(r.value);n.value=r.value;calc()});
+ n.addEventListener('input',()=>{const v=parseFloat(n.value);if(!isNaN(v)){st[id]=v;r.value=v;calc()}});}
+["rcaA","rcaB","tpw","weeks","price","share","cost","fixed","fx"].forEach(bind);
+["shVol","shCost","cuSq","cuVol"].forEach(id=>{const e=$(id);e.value=st[id];e.addEventListener('input',()=>{st[id]=parseFloat(e.value)||0;calc()})});
+
+/* weights UI */
+function drawWeights(){const w=$('weights');w.innerHTML='';crit.forEach(([k,l])=>{const d=document.createElement('div');
+ d.innerHTML=`<label class="inp">${l}</label><div class="row"><input type="range" min="0" max="50" step="1" value="${W[k]}" data-w="${k}"><span class="out" id="wo-${k}"></span></div>`;w.appendChild(d)});
+ w.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{W[i.dataset.w]=parseFloat(i.value);calc()}));}
+drawWeights();
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{W=Object.assign({},presets[b.dataset.preset]);drawWeights();calc()}));
+$('reset').addEventListener('click',()=>{st=JSON.parse(JSON.stringify(base));W=Object.assign({},presets.base);ready={};
+ ["rcaA","rcaB","tpw","weeks","price","share","cost","fixed","fx"].forEach(id=>{$(id).value=st[id];$(id+'n').value=st[id]});
+ ["shVol","shCost","cuSq","cuVol"].forEach(id=>$(id).value=st[id]);drawWeights();buildChecklist();accSel.value='';calc()});
+
+function weighted(w,s){const tot=Object.values(w).reduce((a,b)=>a+b,0)||1;return crit.reduce((a,[k])=>a+s[k]*w[k]/tot,0)}
+function winner(w){let best=null,bv=-1;order.forEach(k=>{const v=weighted(w,S[k]);if(v>bv+1e-9){bv=v;best=k}});return best}
+
+/* static tables */
+$('esiBody').innerHTML=esi.map(r=>`<tr${r[0]=='China'||r[0]=='Türkiye'||r[0]=='Mexico'?' class="win"':''}><td>${r[0]}</td><td class="n">${r[1].toFixed(1)}</td><td class="n">${r[2]==null?'–':r[2].toFixed(2)}</td><td class="n">${r[3].toFixed(2)}</td></tr>`).join('');
+$('evBody').innerHTML=order.map(k=>{const m=M[k];return `<tr><td><b>${m.name}</b></td><td class="n">${fmt(m.imp)}</td><td class="n">+${m.g.toFixed(1)}</td><td class="n">${m.p.toFixed(2)}</td><td class="n">${m.sh.toFixed(1)}</td><td class="small">${m.accTxt}</td><td class="small">${m.routeTxt}</td></tr>`}).join('');
+
+/* charts */
+function barChart(svg,labels,vals,opts){const W0=520,H=svg.viewBox.baseVal.height,pad=28,bot=22,max=Math.max(...vals)*1.15,bw=(W0-pad*2)/vals.length;
+ let s='';vals.forEach((v,i)=>{const h=(H-bot-14)*v/max,x=pad+i*bw+bw*0.15,y=H-bot-h;const hl=opts.hl&&opts.hl(i);
+  s+=`<rect x="${x}" y="${y}" width="${bw*0.7}" height="${h}" rx="3" fill="${hl?'#f0b07a':'#d98b4a'}" opacity="${hl?1:.85}"/>`;
+  s+=`<text x="${x+bw*0.35}" y="${y-4}" text-anchor="middle" style="fill:#e8eef3;font-size:${opts.fs||10}px">${opts.vfmt?opts.vfmt(v):v}</text>`;
+  s+=`<text x="${x+bw*0.35}" y="${H-6}" text-anchor="middle" style="font-size:${opts.lfs||10}px">${labels[i]}</text>`});
+ svg.innerHTML=s}
+barChart($('chartIndia'),years,india,{vfmt:v=>Math.round(v),hl:i=>i==9});
+(function(){const svg=$('chartUV');const H=200,x0=130,wmax=360;let s='';const max=18;uv.forEach((r,i)=>{const y=10+i*23,w=wmax*r[1]/max;const c=r[0].startsWith('India')?'#f0b07a':r[0].startsWith('World')?'#2f7dd1':'#8a5a2b';
+ s+=`<text x="${x0-6}" y="${y+13}" text-anchor="end" style="fill:#e8eef3">${r[0]}</text><rect x="${x0}" y="${y}" width="${w}" height="17" rx="3" fill="${c}"/><text x="${x0+w+5}" y="${y+13}" style="fill:#e8eef3">$${r[1].toFixed(2)}</text>`});svg.innerHTML=s})();
+$('uvRatio').textContent=Math.round(6.25/8.77*100)+'%';
+
+/* access selector */
+const accSel=$('accSel');accSel.innerHTML='<option value="">Scorecard winner</option>'+order.map(k=>`<option value="${k}">${M[k].name}</option>`).join('');
+accSel.addEventListener('change',calc);
+
+/* checklist */
+const checks=["IEC code + RCMC with EEPC India","Product test reports from an IEC/ISO 17025 lab (IEC 60227/60502)","Market certificate (ECAS / UKCA / EESS / UL as applicable)","Certificate of origin under the FTA (CEPA / CETA / ECTA)","LME-linked copper price clause in buyer contracts","ECGC credit cover or LC for first orders","Freight forwarder with a Plan-B port (Khor Fakkan / Fujairah)","Drum marking and labels in the buyer's language"];
+const preTicked=[0,1];
+function buildChecklist(){$('checklist').innerHTML=checks.map((c,i)=>`<label><input type="checkbox" data-c="${i}" ${ (ready[i]??preTicked.includes(i))?'checked':''}> ${c}</label>`).join('');
+ $('checklist').querySelectorAll('input').forEach(e=>e.addEventListener('change',()=>{ready[e.dataset.c]=e.checked;calc()}));}
+buildChecklist();
+
+/* ---------- main calc ---------- */
+function calc(){
+ // edge
+ const rca=st.rcaA/st.rcaB;$('rcaAo').textContent=st.rcaA.toFixed(2)+'%';$('rcaBo').textContent=st.rcaB.toFixed(2)+'%';$('rcaOut').textContent=rca.toFixed(2);
+ const rb=$('rcaBadge');rb.textContent=rca>=1?'edge':rca>=0.8?'near the line':'no edge yet';rb.className='badge '+(rca>=1?'b-good':rca>=0.8?'b-warn':'b-bad');
+ // scorecard
+ const tot=Object.values(W).reduce((a,b)=>a+b,0)||1;crit.forEach(([k])=>{const o=$('wo-'+k);if(o)o.textContent=Math.round(W[k]/tot*100)+'%'});
+ const win=winner(W);
+ let rows=crit.map(([k,l])=>`<tr><td>${l}</td><td class="n">${Math.round(W[k]/tot*100)}%</td>${order.map(m=>`<td class="n"><span class="pill p${S[m][k]}">${S[m][k]}</span></td>`).join('')}</tr>`).join('');
+ rows+=`<tr class="win"><td><b>Weighted score</b></td><td></td>${order.map(m=>`<td class="n"><b style="${m==win?'color:#f0b07a':''}">${weighted(W,S[m]).toFixed(2)}${m==win?' ★':''}</b></td>`).join('')}</tr>`;
+ $('scBody').innerHTML=rows;
+ const pw={};let rr=crit.map(([k,l])=>`<tr><td>${l}</td>${["base","risk","size"].map(p=>`<td class="n">${presets[p][k]}%</td>`).join('')}</tr>`).join('');
+ order.forEach(m=>{rr+=`<tr><td>${M[m].name} score</td>${["base","risk","size"].map(p=>`<td class="n">${weighted(presets[p],S[m]).toFixed(2)}</td>`).join('')}</tr>`});
+ const wins=["base","risk","size"].map(p=>winner(presets[p]));
+ rr+=`<tr class="win"><td><b>Winner</b></td>${wins.map(w=>`<td class="n"><b>${M[w].name}</b></td>`).join('')}</tr>`;$('robBody').innerHTML=rr;
+ const cnt={};wins.forEach(w=>cnt[w]=(cnt[w]||0)+1);const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+ $('robText').innerHTML=`<b>${M[top].name}</b> wins ${cnt[top]} of 3 personalities${cnt[top]>=2?': a robust first market.':'.'} Your current weights pick <b>${M[win].name}</b>. ${win=='UAE'?'UK is the Plan B: same 0% duty, a safer route than the Gulf in 2026.':''}`;
+ // volume & money
+ const mk=M[win];const tonnes=st.tpw*st.weeks;const kg=tonnes*1000;const rev=kg*st.price;
+ $('buEq').innerHTML=`${fmt(st.tpw,1)} t/week × ${fmt(st.weeks)} weeks = <b>${fmt(tonnes)} t</b><br>${fmt(tonnes)} t × $${st.price.toFixed(2)}/kg = <b>${usd(rev)}</b> (≈ ${inrCr(rev*st.fx)})`;
+ const td=mk.imp*1e6*st.share/100;
+ $('tdEq').innerHTML=`${mk.name} imports of 854449 (2025): <b>$${fmt(mk.imp)} m</b><br>India already supplies ${mk.sh.toFixed(1)}% = $${fmt(mk.fromIndia,1)} m<br>Newcomer share ${st.share.toFixed(2)}% → <b>${usd(td)}</b>`;
+ const ours=rev/(mk.imp*1e6)*100;const ofIndia=rev/(mk.fromIndia*1e6)*100;
+ let band2=ours<0.1?['aim higher','b-warn']:ours<=1?['ambitious but believable','b-good']:['cut the plan','b-bad'];
+ $('checkOut').innerHTML=`<div class="eq">Our ${usd(rev)} ÷ ${mk.name} market $${fmt(mk.imp)} m = <b>${ours.toFixed(2)}%</b> <span class="badge ${band2[1]}">${band2[0]}</span><br>Bottom-up vs top-down: ${usd(rev)} vs ${usd(td)} (${(rev/td*100).toFixed(0)}%)<br>= ${ofIndia.toFixed(1)}% of what India already sells there</div>`;
+ const priceInr=st.price*st.fx;const margin=priceInr-st.cost;const fixed=st.fixed*1e5;
+ const contrib=kg*margin;const profit=contrib-fixed;const beKg=margin>0?fixed/margin:Infinity;
+ $('ueEq').innerHTML=`Price $${st.price.toFixed(2)} × ₹${st.fx.toFixed(1)} = ₹${fmt(priceInr)}/kg<br>− cost ₹${fmt(st.cost)}/kg = <b>margin ₹${fmt(margin)}/kg</b> (${(margin/priceInr*100).toFixed(1)}%)`;
+ if(margin>0){const pct=beKg/kg*100;$('beBig').textContent=fmt(beKg/1000,0)+' t';$('beBar').style.width=Math.min(100,pct)+'%';
+  $('beText').innerHTML=`₹${fmt(st.fixed)} lakh fixed ÷ ₹${fmt(margin)} margin = ${fmt(beKg/1000,0)} t, or <b>${pct.toFixed(0)}% of the plan</b> (${(beKg/1000/st.tpw).toFixed(0)} weeks of shipping).`}
+ else{$('beBig').textContent='never';$('beBar').style.width='100%';$('beText').innerHTML='<span style="color:#e5604f">Price is below cost: no break-even. Raise price or cut cost.</span>'}
+ // waterfall
+ (function(){const svg=$('chartWF');const parts=[["Copper",506],["PVC",70],["Conversion",45],["Packing",12],["To FOB",10]];const sum=parts.reduce((a,b)=>a+b[1],0);const scale=st.cost/sum;
+  const items=parts.map(p=>[p[0],p[1]*scale]);items.push(["Margin",margin]);const max=priceInr*1.05;let x=10,s='';const bw=72,H=190,bot=34;
+  let acc=0;items.forEach((it,i)=>{const v=it[1];const y0=H-bot-(acc+Math.max(v,0))/max*(H-bot-14);const h=Math.abs(v)/max*(H-bot-14);
+   const c=it[0]=='Margin'?(v>=0?'#4fc08d':'#e5604f'):(i==0?'#d98b4a':'#8a5a2b');
+   s+=`<rect x="${x}" y="${v>=0?y0:H-bot-acc/max*(H-bot-14)}" width="${bw-10}" height="${Math.max(h,1)}" rx="3" fill="${c}"/>`;
+   s+=`<text x="${x+(bw-10)/2}" y="${(v>=0?y0:H-bot-acc/max*(H-bot-14))-4}" text-anchor="middle" style="fill:#e8eef3">₹${fmt(v)}</text>`;
+   s+=`<text x="${x+(bw-10)/2}" y="${H-18}" text-anchor="middle" style="font-size:10px">${it[0]}</text>`;acc+=Math.max(v,0);x+=bw});
+  s+=`<text x="${x+4}" y="${H-bot-priceInr/max*(H-bot-14)+4}" style="fill:#f0b07a">= ₹${fmt(priceInr)} price</text>`;svg.innerHTML=s})();
+ // stress
+ const sc=[{n:"Base",v:1,m:margin},{n:"Route shock",v:1-st.shVol/100,m:margin-st.shCost},{n:"Copper spike",v:1-st.cuVol/100,m:margin-st.cuSq}];
+ sc.forEach(s=>{s.t=tonnes*s.v;s.c=s.t*1000*s.m;s.p=s.c-fixed});
+ $('stBody').innerHTML=`<tr><td>Tonnes sold</td>${sc.map(s=>`<td class="n">${fmt(s.t)}</td>`).join('')}</tr>
+ <tr><td>× margin ₹/kg</td>${sc.map(s=>`<td class="n">${fmt(s.m)}</td>`).join('')}</tr>
+ <tr><td>= contribution</td>${sc.map(s=>`<td class="n">${inrCr(s.c)}</td>`).join('')}</tr>
+ <tr><td>− fixed costs</td>${sc.map(()=>`<td class="n">${inrCr(fixed)}</td>`).join('')}</tr>
+ <tr class="win"><td><b>= profit</b></td>${sc.map(s=>`<td class="n"><b style="color:${s.p<0?'#e5604f':'#4fc08d'}">${inrCr(s.p)}</b></td>`).join('')}</tr>`;
+ const worst=Math.min(...sc.map(s=>s.p));
+ // access
+ const ak=accSel.value||win;const a=M[ak];
+ $('tarBody').innerHTML=a.tariffs.map((t,i)=>`<tr${i==0?' class="win"':''}><td>${t[0]}</td><td><b>${t[1]}</b></td><td class="small">${t[2]}</td></tr>`).join('');
+ $('trText').innerHTML=`<b>Trade remedies:</b> ${a.remedy}`;$('ntmN').textContent=a.ntm.n;$('ntmSplit').textContent=a.ntm.split;
+ $('ntmBody').innerHTML=a.ntm.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+ $('route').innerHTML=`<p class="small">${a.routeLong}</p>`;$('risks').innerHTML='<ul class="small">'+a.risks.map(r=>`<li>${r}</li>`).join('')+'</ul>';
+ const boxes=[...$('checklist').querySelectorAll('input')];const rdy=Math.round(boxes.filter(b=>b.checked).length/boxes.length*100);$('readyBadge').textContent=rdy+'%';
+ // summary
+ $('s-market').textContent=mk.name;$('s-edge').textContent=rca.toFixed(2)+' · '+(6.25/8.77).toFixed(2)+'×';
+ $('s-vol').textContent=fmt(tonnes)+' t';$('s-rev').textContent=usd(rev);
+ const sp=$('s-profit');sp.textContent=inrCr(profit);sp.className='v '+(profit<0?'neg':'pos');
+ $('s-be').textContent=margin>0?fmt(beKg/1000)+' t ('+(beKg/kg*100).toFixed(0)+'%)':'never';
+ const sw=$('s-worst');sw.textContent=inrCr(worst);sw.className='v '+(worst<0?'neg':'pos');$('s-ready').textContent=rdy+'%';
+}
+calc();
+})();
+</script>
+</body>
+</html>
